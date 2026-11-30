@@ -9,7 +9,8 @@
   "resources": [
     "catalog",
     "meta",
-    "stream"
+    "stream",
+    "subtitles"
   ],
   "catalogs": [
     {
