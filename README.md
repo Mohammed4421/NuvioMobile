@@ -1,56 +1,55 @@
-<div align="center">
+# Nuvio Plus | نوفيو بلس
 
-  <img src="https://nuvio.tv/assets/nuvio-app-logo-wordmark.webp" alt="Nuvio" width="320" />
+[العربية](#العربية) · [English](#english)
 
-  <p>
-    A free, open-source media app for your phone, your desktop, and the TV you already own.
-    <br />
-    Bring your own sources. Nuvio turns them into a library with artwork, ratings, subtitles, and your place saved on every screen.
-  </p>
+## العربية
 
-  [Website](https://nuvio.tv) · [GitHub releases](https://github.com/NuvioMedia/NuvioMobile/releases/latest) · [Support Nuvio](https://nuvio.tv/support)
+**نوفيو بلس** نسخة مجتمعية غير رسمية من [Nuvio Mobile](https://github.com/NuvioMedia/NuvioMobile) لأندرويد، تركّز على المشغل والترجمة والتنزيلات. تعمل على **أندرويد 9 فأحدث** وتُثبَّت بجانب التطبيق الرسمي باسم **Nuvio Plus** ومعرّف `com.nuvio.app.plus`.
 
-</div>
+[تنزيل آخر إصدار](https://github.com/Mohammed4421/NuvioMobile/releases/latest) · [الإضافات والإصلاحات لكل تحديث](./RELEASE-HISTORY.md#العربية) · [شفرة أندرويد](https://github.com/Mohammed4421/NuvioMobile/tree/custom-subtitles)
 
-## Get Nuvio Mobile
+### الميزات
 
-- [Android on Google Play](https://play.google.com/store/apps/details?id=com.nuvio.app)
-- [Android APK](https://github.com/NuvioMedia/NuvioMobile/releases/latest)
-- iOS via AltStore or SideStore: add [this source URL](https://raw.githubusercontent.com/NuvioMedia/NuvioMobile/cmp-rewrite/store.json) in the app's Sources section, then install Nuvio.
-- iOS beta builds: add [the beta source URL](https://raw.githubusercontent.com/NuvioMedia/NuvioMobile/cmp-rewrite/store-beta.json) instead to get pre-releases as well.
+- **المشغل:** ExoPlayer وMPV، مع مفاتيح مستقلة لإيماءات التقديم والترجيع والصوت والسطوع وتكبير الفيديو. قفل اللمس يمنع الإيماءات العرضية، ويمكن للمشغل تذكّر سطوعه.
+- **الترجمة:** استيراد ملفات SRT وVTT وASS/SSA وTTML من الجهاز. اسحب الترجمة النصية الظاهرة لتغيير موضعها، أو كبّرها بإصبعين. تتوفر معاينة، وموضع مستقل لكل اتجاه، وضبط توقيت بخطوات 0.1 ثانية، واستعادة الملف المستورد وتأخيره لكل فيديو وملف شخصي. يدعم MPV مسار ترجمة ثانيًا أعلى الشاشة.
+- **التنزيلات:** نزّل فيلمًا أو موسمًا كاملاً، وأوقف التنزيلات واستأنفها من المكتبة. اختر مجلدًا أو بطاقة SD، وفعّل Wi‑Fi فقط. يمكن حفظ حتى خمس ترجمات لكل لغة وعشر لكل تنزيل جديد.
+- **لغات المحتوى:** اختر لغات العناوين والوصف والصور بمعزل عن لغة الواجهة. يعتمد تخصيص بيانات الإضافات على إمكانية مطابقة العمل مع TMDB.
 
-## Build from source
+### إضافات المحتوى
 
-```bash
-git clone https://github.com/NuvioMedia/NuvioMobile.git
-cd NuvioMobile
-```
+يوفّر التطبيق المشغل والمكتبة، وتأتي الفهارس والمصادر والترجمات من إضافات تختارها. افتح **الإضافات** في التطبيق، وأدخل رابط بيان الإضافة (Manifest URL)، وراجع بياناتها ثم أكّد التثبيت. قد تضيف الإضافة فهارس أو معلومات عن الأعمال أو مصادر تشغيل أو ترجمات، حسب ما توفره.
 
-### Android
+### التثبيت والتحديث
 
-Android development requires Android Studio and the Android SDK.
+1. نزّل ملف `arm64-v8a` من صفحة الإصدار لمعظم الهواتف والأجهزة اللوحية، أو اختر الملف المطابق لمعمارية جهازك.
+2. من Build 13 فأحدث، استخدم **الإعدادات ← التحديثات** أو ثبّت ملف APK الجديد فوق التطبيق. على Android 9، إذا كنت تستخدم Build 13 فثبّت التحديث يدويًا مرة واحدة.
+3. عند الترقية من Build 12 على Android 9 فأحدث، نزّل ملف APK يدويًا وثبّته فوق التطبيق دون حذفه. إذا رفض أندرويد تحديث بناء أقدم، راجع ملاحظات الإصدار بدل حذف بيانات التطبيق.
 
-```bash
-./gradlew :androidApp:assembleFullDebug
-```
+إذا ظهرت مشكلة، دوّن رقم البناء وإصدار أندرويد والمحرك وخطوات تكرارها. احذف رموز الحساب وروابط البث الخاصة من أي سجل تشاركه. [الإصدارات وملاحظاتها](https://github.com/Mohammed4421/NuvioMobile/releases)
 
-### iOS
+## English
 
-iOS development requires macOS and Xcode.
+**Nuvio Plus** is an unofficial community fork of [Nuvio Mobile](https://github.com/NuvioMedia/NuvioMobile) for Android, focused on playback, subtitles, and downloads. It runs on **Android 9 and later** and installs alongside the official app as **Nuvio Plus** (`com.nuvio.app.plus`).
 
-```bash
-env NUVIO_IOS_DISTRIBUTION=full xcodebuild \
-  -project iosApp/iosApp.xcodeproj \
-  -scheme iosApp \
-  -configuration Debug \
-  -sdk iphonesimulator \
-  -derivedDataPath build/ios-derived-full-simulator \
-  CODE_SIGNING_ALLOWED=NO \
-  build
-```
+[Download the latest release](https://github.com/Mohammed4421/NuvioMobile/releases/latest) · [Additions and fixes by build](./RELEASE-HISTORY.md#english) · [Android source](https://github.com/Mohammed4421/NuvioMobile/tree/custom-subtitles)
 
-The shared app is built with Kotlin Multiplatform and Compose Multiplatform.
+### Features
 
-## License
+- **Player:** ExoPlayer and MPV, with separate gesture switches for seeking, volume, brightness, and video zoom. Touch lock prevents accidental gestures. The player can remember its own brightness.
+- **Subtitles:** Import SRT, VTT, ASS/SSA, and TTML files. Drag visible text subtitles to move them or pinch to resize. Preview styling, set separate portrait and landscape positions, and adjust delay in 0.1-second steps. Imported tracks and delays can be restored per video and profile. MPV supports a second subtitle track at the top.
+- **Downloads:** Download a movie or a whole season. Pause and resume from the library, choose a folder or SD card, and restrict transfers to Wi-Fi. New downloads can save up to five subtitle tracks per language and ten in total.
+- **Content languages:** Set the languages of titles, descriptions, and artwork independently of the app language. Localizing add-on entries depends on matching the title to TMDB.
 
-[GNU General Public License v3.0](./LICENSE)
+### Content add-ons
+
+The app provides the player and library. Catalogs, sources, and subtitles come from the add-ons you choose. Open **Add-ons**, enter the add-on's manifest URL, review its details, and confirm installation. An add-on may supply catalogs, metadata, streams, or subtitles.
+
+### Install and update
+
+1. Download the `arm64-v8a` APK for most phones and tablets, or select the APK that matches your device architecture.
+2. From Build 13 onward, use **Settings → Updates** or install the new APK over the existing app. On Android 9, update manually once if you're still on Build 13.
+3. To upgrade from Build 12 on Android 9 or later, download the APK manually and install it over the app without uninstalling. If Android rejects an update from an older build, consult the release notes before deleting app data.
+
+If you encounter a problem, record the build, Android version, player engine, and steps to reproduce it. Remove account tokens and private stream URLs from any logs you share. [Releases and notes](https://github.com/Mohammed4421/NuvioMobile/releases)
+
+[GPL-3.0 license](./LICENSE) · [Upstream project](https://github.com/NuvioMedia/NuvioMobile)
