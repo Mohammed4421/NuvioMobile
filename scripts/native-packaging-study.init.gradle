@@ -1,0 +1,15 @@
+// Use -I scripts/native-packaging-study.init.gradle on both study builds.
+// Select the extracted control with -Pnuvio.legacyNativePackaging=true.
+gradle.beforeProject { project ->
+    if (project.path == ':androidApp') {
+        project.pluginManager.withPlugin('com.android.application') {
+            project.androidComponents.finalizeDsl { android ->
+                def mode = project.providers.gradleProperty('nuvio.legacyNativePackaging').getOrElse('false')
+                if (!(mode in ['true', 'false'])) {
+                    throw new GradleException('nuvio.legacyNativePackaging must be true or false')
+                }
+                android.packaging.jniLibs.useLegacyPackaging = (mode == 'true')
+            }
+        }
+    }
+}

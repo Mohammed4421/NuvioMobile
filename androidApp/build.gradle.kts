@@ -106,10 +106,7 @@ android {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
         jniLibs {
-            // Build 19 experiment: compare direct APK loading with the existing extracted layout.
-            // Keep this switch explicit for identical-build A/B measurements.
-            useLegacyPackaging = providers.gradleProperty("nuvio.legacyNativePackaging")
-                .map(String::toBooleanStrict).getOrElse(false)
+            useLegacyPackaging = true
             pickFirsts += listOf(
                 "lib/*/libc++_shared.so",
                 "lib/*/libavcodec.so",
