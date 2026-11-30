@@ -74,6 +74,30 @@ jobs:
           cp "$(find androidApp/build/outputs/apk/full/debug -name '*.apk' | head -n 1)" device-test/debug-app.apk
           cp "$(find androidApp/build/outputs/apk/androidTest/full/debug -name '*.apk' | head -n 1)" device-test/debug-test.apk
 
+      - name: Build and align the direct-loading candidate from the same sources
+        if: github.head_ref == 'plus-build19/native-packaging-study'
+        run: |
+          mv device-test/debug-app.apk device-test/control.apk
+          bash .github/plus/gradle-retry.sh candidate.log ./gradlew \
+            -I .github/plus/native-packaging-study.init.gradle :androidApp:assembleFullDebug \
+            -Dorg.gradle.jvmargs="-Xmx10g -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=2048m" \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            -Pnuvio.android.distribution=full -Pnuvio.ios.distribution=appstore
+          cp androidApp/build/outputs/apk/full/debug/*.apk device-test/debug-app.apk
+          zipalign="$(find "${ANDROID_HOME}/build-tools" -name zipalign | sort -V | tail -1)"
+          "${zipalign}" -c -P 16 4 device-test/debug-app.apk
+          python3 - <<'PYTHON'
+          import zipfile
+          from pathlib import Path
+          for name, method in [('control', zipfile.ZIP_DEFLATED), ('debug-app', zipfile.ZIP_STORED)]:
+              path = Path('device-test') / (name + '.apk')
+              with zipfile.ZipFile(path) as apk:
+                  libs = [f for f in apk.infolist() if f.filename.startswith('lib/') and f.filename.endswith('.so')]
+                  if not libs or any(f.compress_type != method for f in libs):
+                      raise SystemExit(f'{name}: unexpected native library packaging')
+              print(f'{name}: {path.stat().st_size} APK bytes, {len(libs)} native libraries')
+          PYTHON
+
       - name: Keep the APKs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -160,7 +184,9 @@ jobs:
           # Android 17's default data partition could not hold the debug app (run of e228cded:
           # "Requested internal only, but not enough space").
           disk-size: ${{ matrix.api == 37 && '8G' || '' }}
-          script: bash .github/plus/nuvio-device-tests.sh device-test/debug-app.apk device-test/debug-test.apk "$LABEL"
+          script: |
+            if [ -f device-test/control.apk ]; then bash .github/plus/measure-native-packaging.sh; fi
+            bash .github/plus/nuvio-device-tests.sh device-test/debug-app.apk device-test/debug-test.apk "$LABEL"
 
       - name: Keep the log
         if: always()
