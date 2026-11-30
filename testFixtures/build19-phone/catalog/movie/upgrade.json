@@ -1,0 +1,11 @@
+{
+  "metas": [
+    {
+      "id": "nuvioqa19",
+      "type": "movie",
+      "name": "Build 19 QA clip",
+      "description": "Local profile upgrade and subtitle timing fixture.",
+      "runtime": "20 min"
+    }
+  ]
+}

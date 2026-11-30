@@ -1,0 +1,24 @@
+{
+  "id": "org.nuvio.qa.build19",
+  "name": "Build 19 QA",
+  "description": "One subtitle timing fixture for the device upgrade test.",
+  "types": [
+    "movie"
+  ],
+  "version": "1.0.0",
+  "resources": [
+    "catalog",
+    "meta",
+    "stream"
+  ],
+  "catalogs": [
+    {
+      "id": "upgrade",
+      "name": "Upgrade test",
+      "type": "movie"
+    }
+  ],
+  "idPrefixes": [
+    "nuvioqa"
+  ]
+}
