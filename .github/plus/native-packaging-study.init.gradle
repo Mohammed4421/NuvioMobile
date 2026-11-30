@@ -1,4 +1,4 @@
-// Use -I scripts/native-packaging-study.init.gradle on both study builds.
+// Use -I .github/plus/native-packaging-study.init.gradle on both study builds.
 // Select the extracted control with -Pnuvio.legacyNativePackaging=true.
 gradle.beforeProject { project ->
     if (project.path == ':androidApp') {
