@@ -15,6 +15,6 @@ for layout in control debug-app; do
     if [[ "${layout}" == control ]]; then
         adb shell run-as "${package}" touch files-build19-upgrade-marker
     else
-        adb shell run-as "${package}" test -f files-build19-upgrade-marker
+        adb shell run-as "${package}" ls -l files-build19-upgrade-marker >/dev/null
     fi
 done

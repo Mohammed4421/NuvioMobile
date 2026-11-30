@@ -2533,6 +2533,13 @@
           "commit": "f3e7c486d391fdf974b55065ea0317942ab7f508",
           "result": "PASS",
           "what": "PR #132 head (device test and update check bounded, Android 16 emulator 4 cores): Nuvio Plus checks passed, including the workflow policy suite (permissions, signing secret isolation, validation-only runs never publish)."
+        },
+        {
+          "kind": "ci-run",
+          "run": 46392937898,
+          "commit": "96290267f2d2a155b43251bf3f89ac7d72190bcc",
+          "result": "PASS",
+          "what": "PR #153: Nuvio Plus checks passed with the read-only device-test workflow measuring the two debug layouts. Its review and release-script tests cover workflow permissions and signing isolation."
         }
       ],
       "untested": [],
@@ -2649,6 +2656,13 @@
           "commit": "f3e7c486d391fdf974b55065ea0317942ab7f508",
           "result": "PASS",
           "what": "PR #132 head (device test and update check bounded, Android 16 emulator 4 cores): Nuvio Plus checks passed, including the workflow policy suite (permissions, signing secret isolation, validation-only runs never publish)."
+        },
+        {
+          "kind": "ci-run",
+          "run": 46392937898,
+          "commit": "96290267f2d2a155b43251bf3f89ac7d72190bcc",
+          "result": "PASS",
+          "what": "PR #153: Nuvio Plus checks passed with the read-only device-test workflow measuring the two debug layouts. Its review and release-script tests cover workflow permissions and signing isolation."
         }
       ],
       "untested": [],
