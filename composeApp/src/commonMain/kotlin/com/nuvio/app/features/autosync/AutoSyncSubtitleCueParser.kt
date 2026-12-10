@@ -394,10 +394,14 @@ internal object AutoSyncSubtitleCueParser {
         out.setLength(0)
         val len = raw.length
         var i = 0
+        // Nuvio Plus (B15-SUB-01): the next '}' is remembered, so a run of unclosed braces does not
+        // rescan the rest of the line from every '{' (quadratic on malformed files).
+        var nextClose = -2
         while (i < len) {
             val ch = raw[i]
             if (ch == '{') {
-                val close = raw.indexOf('}', i + 1)
+                if (nextClose == -2 || nextClose in 0..i) nextClose = raw.indexOf('}', i + 1)
+                val close = nextClose
                 if (close >= 0) {
                     i = close + 1
                     continue
@@ -870,10 +874,14 @@ internal object AutoSyncSubtitleCueParser {
             }
         }
 
+        // Nuvio Plus (B15-SUB-01): the next '>' is remembered, so a run of unclosed tags does not
+        // rescan the rest of the text from every '<' (quadratic on malformed files).
+        var nextGt = -2
         while (i < len) {
             val ch = input[i]
             if (ch == '<') {
-                val close = indexOfCharSeq(input, '>', i + 1, len)
+                if (nextGt == -2 || nextGt in 0..i) nextGt = indexOfCharSeq(input, '>', i + 1, len)
+                val close = nextGt
                 if (close > i + 1 && isStrippableTag(input, i + 1, close)) {
                     i = close + 1
                     continue
