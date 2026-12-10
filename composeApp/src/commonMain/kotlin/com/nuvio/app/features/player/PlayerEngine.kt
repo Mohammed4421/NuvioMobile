@@ -52,6 +52,8 @@ interface PlayerEngineController {
     val supportsNightMode: Boolean get() = false
     /** Lifts dialogue and quiet sounds by the [mode]'s level; [NightMode.OFF] leaves the audio as mixed. */
     fun setNightMode(mode: NightMode) {}
+    suspend fun readMpvPictureState(): MpvPictureState? = null
+    suspend fun applyMpvPictureTuning(generation: Long, requested: MpvPictureTuning): MpvPictureState? = null
     fun configureIosVideoOutput(settings: PlayerSettingsUiState) {}
     fun updateNowPlayingMetadata(info: PlayerNowPlayingInfo) {}
     fun clearNowPlayingInfo() {}

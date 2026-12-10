@@ -283,8 +283,8 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
         if (playerController != null && !playbackSnapshot.isLoading) refreshTracks()
     }
 
-    LaunchedEffect(playerController, subtitleDelayMs) {
-        playerController?.setSubtitleDelayMs(subtitleDelayMs)
+    LaunchedEffect(playerController, localSubtitleTarget, subtitleDelayMs, deviceSubtitleRestoreTarget) {
+        if (deviceSubtitleRestoreTarget == localSubtitleTarget) applySubtitleDelayToController()
     }
 
     BindAudioDelayEffects()
@@ -411,6 +411,8 @@ internal fun PlayerScreenRuntime.BindPlayerRuntimeEffects() {
         }
 
         repeat(10) {
+            // The dedicated carry-over loop owns restoration while an engine switch is pending.
+            if (pendingEngineSwitchTrackPreference != null) return@LaunchedEffect
             refreshTracks()
             if (trackPreferenceRestoreApplied && preferredAudioSelectionApplied && preferredSubtitleSelectionApplied) {
                 return@LaunchedEffect
