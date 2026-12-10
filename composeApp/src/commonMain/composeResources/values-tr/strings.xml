@@ -26,7 +26,7 @@
     <string name="calendar_day_empty">Yayın yok</string>
     <string name="calendar_empty_subtitle">Kitaplığındaki dizilerin ve izlediğin programların yeni bölümleri burada görünür</string>
     <string name="calendar_empty_title">Yaklaşan bölüm yok</string>
-    <string name="calendar_next_airing">Sıradaki: %1</string>
+    <string name="calendar_next_airing">Sıradaki: %1$s</string>
     <string name="calendar_next_month">Sonraki ay</string>
     <string name="calendar_premiere">Prömiyer</string>
     <string name="calendar_previous_month">Önceki ay</string>
@@ -39,8 +39,8 @@
     <string name="calendar_view_month">Ay</string>
     <string name="calendar_yesterday">Dün</string>
     <plurals name="calendar_episode_count">
-        <item quantity="one">%1 bölüm</item>
-        <item quantity="other">%1 bölüm</item>
+        <item quantity="one">%1$d bölüm</item>
+        <item quantity="other">%1$d bölüm</item>
     </plurals>
     <string name="addon_installing">Kuruluyor</string>
     <string name="addon_title">Eklentiler</string>
