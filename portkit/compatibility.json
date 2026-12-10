@@ -22,7 +22,7 @@
     },
     "subtitle-parser-worst-case": {
       "level": "portable",
-      "verified": true,
+      "verified": false,
       "reason": "two Nuvio files, no new API",
       "evidence": {
         "run": "https://github.com/Mohammed4421/NuvioMobile/actions/runs/45009048362",
@@ -91,7 +91,7 @@
     },
     "playback-credential-tls": {
       "level": "portable",
-      "verified": true,
+      "verified": false,
       "reason": "one Nuvio file, no new API",
       "evidence": {
         "run": "https://github.com/Mohammed4421/NuvioMobile/actions/runs/45009048362",
