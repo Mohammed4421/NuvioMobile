@@ -371,6 +371,11 @@ object AddonRepository {
             }
         }
         activeRefreshJobs.start(manifestUrl, refreshJob)
+        // Nuvio Plus: show the add-on as refreshing as soon as the refresh is asked for, not only
+        // once its job runs, so a caller waiting for "no add-on refreshing" does not see the old
+        // state and stop before the refresh happened. No effect when the job was dropped as a
+        // duplicate or has already finished (markRefreshing checks it is still current).
+        markRefreshing(manifestUrl, refreshJob)
     }
 
     private fun pushToServer() {
