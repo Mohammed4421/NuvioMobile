@@ -2712,4 +2712,12 @@
     </plurals>
     <string name="player_android_libmpv_output_gpu_next_desc">Modern libmpv renderer with higher quality processing.</string>
     <string name="player_android_libmpv_output_gpu_desc">Compatibility renderer for devices that have issues with GPU next.</string>
+    <!-- Nuvio Plus: library reorganisation -->
+    <string name="downloads_settings_title">Download settings</string>
+    <string name="downloads_show_episodes">Episodes</string>
+    <string name="downloads_show_delete_all">Delete all episodes</string>
+    <string name="library_media_all">All</string>
+    <string name="library_media_movies">Movies</string>
+    <string name="library_media_series">Series</string>
+    <string name="library_media_empty">Nothing here in this tab</string>
 </resources>
