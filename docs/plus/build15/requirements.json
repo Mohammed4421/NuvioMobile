@@ -3572,6 +3572,13 @@
           "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5",
           "result": "PASS",
           "what": "PR #166 (upstream base Nuvio 1.1.0-beta.7 f4ac9664): PortKit transfer tests passed into upstream and fork A, built and tested; evidence check passed."
+        },
+        {
+          "kind": "ci-run",
+          "run": 48696214729,
+          "commit": "e9f6a4d64d57309179c15b6279aac8170fad7aff",
+          "result": "PASS",
+          "what": "PR #166 (PortKit features re-verified, reports regenerated): PortKit validated, transferred and tested the portable features."
         }
       ],
       "untested": [],
@@ -3756,6 +3763,13 @@
           "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5",
           "result": "PASS",
           "what": "PR #166 (compatibility.json upstream base Nuvio 1.1.0-beta.7): PortKit validated the contract and support levels, transferred the portable features into upstream and fork A, built and tested them."
+        },
+        {
+          "kind": "ci-run",
+          "run": 48696214729,
+          "commit": "e9f6a4d64d57309179c15b6279aac8170fad7aff",
+          "result": "PASS",
+          "what": "PR #166 (PortKit features subtitle-parser-worst-case and playback-credential-tls re-verified in compatibility.json): PortKit validated the contract and support levels, transferred the portable features into upstream and fork A, built and tested them."
         }
       ],
       "untested": [],
@@ -3846,6 +3860,13 @@
           "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5",
           "result": "PASS",
           "what": "PR #166 (compatibility.json upstream base Nuvio 1.1.0-beta.7): PortKit validated the contract and support levels, transferred the portable features into upstream and fork A, built and tested them."
+        },
+        {
+          "kind": "ci-run",
+          "run": 48696214729,
+          "commit": "e9f6a4d64d57309179c15b6279aac8170fad7aff",
+          "result": "PASS",
+          "what": "PR #166 (PortKit features subtitle-parser-worst-case and playback-credential-tls re-verified in compatibility.json): PortKit validated the contract and support levels, transferred the portable features into upstream and fork A, built and tested them."
         }
       ],
       "untested": [],
@@ -4048,6 +4069,13 @@
           "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5",
           "result": "PASS",
           "what": "PR #166 (upstream base Nuvio 1.1.0-beta.7): PortKit transfer tests passed on this exact head; subtitle-parser-worst-case and playback-credential-tls re-verified with this run."
+        },
+        {
+          "kind": "ci-run",
+          "run": 48696214729,
+          "commit": "e9f6a4d64d57309179c15b6279aac8170fad7aff",
+          "result": "PASS",
+          "what": "PR #166 (PortKit features re-verified, reports regenerated): PortKit validated, transferred and tested the portable features."
         }
       ],
       "untested": [],
@@ -4329,6 +4357,13 @@
           "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5",
           "result": "PASS",
           "what": "PR #166: compatibility matrix and feature records regenerated for Nuvio 1.1.0-beta.7; PortKit transfer workflow passed on this exact head."
+        },
+        {
+          "kind": "ci-run",
+          "run": 48696214729,
+          "commit": "e9f6a4d64d57309179c15b6279aac8170fad7aff",
+          "result": "PASS",
+          "what": "PR #166 (PortKit features re-verified, reports regenerated): PortKit validated, transferred and tested the portable features."
         }
       ],
       "untested": [],
