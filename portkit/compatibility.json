@@ -22,11 +22,11 @@
     },
     "subtitle-parser-worst-case": {
       "level": "portable",
-      "verified": false,
+      "verified": true,
       "reason": "two Nuvio files, no new API",
       "evidence": {
-        "run": "https://github.com/Mohammed4421/NuvioMobile/actions/runs/45009048362",
-        "commit": "c8af53233b0c29f0bb244162fca8a2792d45bb31"
+        "run": "https://github.com/Mohammed4421/NuvioMobile/actions/runs/48690366540",
+        "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5"
       }
     },
     "subtitle-style": {
@@ -91,11 +91,11 @@
     },
     "playback-credential-tls": {
       "level": "portable",
-      "verified": false,
+      "verified": true,
       "reason": "one Nuvio file, no new API",
       "evidence": {
-        "run": "https://github.com/Mohammed4421/NuvioMobile/actions/runs/45009048362",
-        "commit": "c8af53233b0c29f0bb244162fca8a2792d45bb31"
+        "run": "https://github.com/Mohammed4421/NuvioMobile/actions/runs/48690366540",
+        "commit": "40300bb20b291ba9beeddb7442e3f2b7276becd5"
       }
     },
     "safe-network-logging": {
