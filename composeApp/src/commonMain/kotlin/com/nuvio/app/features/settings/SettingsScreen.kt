@@ -704,6 +704,7 @@ private fun MobileSettingsScreen(
                     onCollectionsClick = onCollectionsClick,
                     onContinueWatchingClick = onContinueWatchingClick,
                     onPosterCustomizationClick = { onPageChange(SettingsPage.PosterCustomization) },
+                    onContentLanguagesClick = { onPageChange(SettingsPage.ContentLanguages) },
                 )
                 SettingsPage.About -> aboutSettingsContent(
                     isTablet = false,
@@ -786,6 +787,11 @@ private fun MobileSettingsScreen(
                     onUsenetClick = { onPageChange(SettingsPage.Usenet) },
                 )
                 SettingsPage.TmdbEnrichment -> tmdbSettingsContent(
+                    isTablet = false,
+                    settings = tmdbSettings,
+                    onContentLanguagesClick = { onPageChange(SettingsPage.ContentLanguages) },
+                )
+                SettingsPage.ContentLanguages -> contentLanguagesPageContent(
                     isTablet = false,
                     settings = tmdbSettings,
                 )
@@ -1122,6 +1128,7 @@ private fun TabletSettingsScreen(
                         onCollectionsClick = onCollectionsClick,
                         onContinueWatchingClick = { openInlinePage(SettingsPage.ContinueWatching) },
                         onPosterCustomizationClick = { openInlinePage(SettingsPage.PosterCustomization) },
+                        onContentLanguagesClick = { openInlinePage(SettingsPage.ContentLanguages) },
                     )
                     SettingsPage.About -> aboutSettingsContent(
                         isTablet = true,
@@ -1204,6 +1211,11 @@ private fun TabletSettingsScreen(
                         onUsenetClick = { onPageChange(SettingsPage.Usenet) },
                     )
                     SettingsPage.TmdbEnrichment -> tmdbSettingsContent(
+                        isTablet = true,
+                        settings = tmdbSettings,
+                        onContentLanguagesClick = { onPageChange(SettingsPage.ContentLanguages) },
+                    )
+                    SettingsPage.ContentLanguages -> contentLanguagesPageContent(
                         isTablet = true,
                         settings = tmdbSettings,
                     )
