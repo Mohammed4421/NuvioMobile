@@ -456,8 +456,9 @@ class WorkflowPolicyTest(unittest.TestCase):
         for filename, job_id in (("playback-compare.yml", "build"),
                                  ("download-compare.yml", "build"),
                                  ("portkit.yml", "transfer"),
-                                 ("requirements-gate.yml", "gate")):
-            workflow = self.workflows[filename]
+                                 ("requirements-gate.yml", "gate"),
+                                 ("performance-compare.yml", "apks")):
+            workflow = load(filename)
             self.assertIn("ready_for_review", workflow["on"]["pull_request"]["types"])
             self.assertIn("workflow_dispatch", workflow["on"])
             self.assertEqual("github.event_name != 'pull_request' || !github.event.pull_request.draft",
