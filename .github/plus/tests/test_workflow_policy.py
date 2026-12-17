@@ -452,6 +452,23 @@ class WorkflowPolicyTest(unittest.TestCase):
         self.assertNotIn("full", self.workflows["plus-sync.yml"]["jobs"]["checks"]["with"])
         self.assertIs(True, self.workflows["plus-build.yml"]["on"]["workflow_call"]["inputs"]["full"]["default"])
 
+    def test_drafts_do_not_start_expensive_comparisons_or_wait_for_quality(self):
+        for filename, job_id in (("playback-compare.yml", "build"),
+                                 ("download-compare.yml", "build"),
+                                 ("portkit.yml", "transfer"),
+                                 ("requirements-gate.yml", "gate")):
+            workflow = self.workflows[filename]
+            self.assertIn("ready_for_review", workflow["on"]["pull_request"]["types"])
+            self.assertIn("workflow_dispatch", workflow["on"])
+            self.assertEqual("github.event_name != 'pull_request' || !github.event.pull_request.draft",
+                             workflow["jobs"][job_id]["if"])
+
+    def test_metadata_and_review_pass_before_compiling(self):
+        jobs = self.workflows["plus-build.yml"]["jobs"]
+        for job in ("build", "plus-tests", "device-test-build"):
+            self.assertEqual({"policy-tests", "review-records"}, set(jobs[job]["needs"]))
+            self.assertEqual("inputs.full", jobs[job]["if"])
+
     def run_report(self, results, full):
         report = self.workflows["plus-build.yml"]["jobs"]["report"]
         script = steps(report)[0]["run"]

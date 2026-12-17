@@ -33,6 +33,7 @@ permissions:
 
 jobs:
   build:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
     name: Build the Build 14 and head debug apps
     timeout-minutes: 150
     runs-on: ubuntu-24.04

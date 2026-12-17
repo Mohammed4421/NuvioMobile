@@ -69,6 +69,8 @@ env:
 
 jobs:
   build:
+    # Fail fast on metadata, policy or review errors before compiling.
+    needs: [policy-tests, review-records]
     name: Build APKs
     if: inputs.full
     timeout-minutes: 60
@@ -394,6 +396,8 @@ jobs:
           retention-days: 14
 
   plus-tests:
+    # Fail fast on metadata, policy or review errors before compiling.
+    needs: [policy-tests, review-records]
     name: Unit tests of Nuvio Plus
     if: inputs.full
     timeout-minutes: 45
@@ -739,6 +743,8 @@ jobs:
           python3 .github/plus/review-gate.py records
 
   device-test-build:
+    # Fail fast on metadata, policy or review errors before compiling.
+    needs: [policy-tests, review-records]
     name: Build the in-app update check device test
     # The debug app and its device test (androidApp UpdateArchiveDeviceTest): they run the app's own
     # update check on an emulator's real Android, here and before every release. No secret; the debug
