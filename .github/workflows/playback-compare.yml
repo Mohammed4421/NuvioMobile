@@ -1,6 +1,6 @@
 # Build 15, P5-05/06/08: playback of Build 14 against the head on the same emulators. Both debug
-# apps are built here, in one job (one debug key, so each installs where the other was): the head
-# from this commit, Build 14 from its release tag custom-14 with the head's PlaybackSmoothnessTest
+# apps are prepared together: the head from this commit, Build 14 from its pinned release
+# tag custom-14 with the head's PlaybackSmoothnessTest
 # added (Build 14 has no dropped-frame counter, so that one value is left out for it) and the head's
 # three test-dispatcher threading changes (.github/plus/playback-compare-build14.patch; without them
 # Build 14 cannot play under the Compose test rule, in the app they change nothing). Then
@@ -22,6 +22,14 @@ on:
       - androidApp/src/androidTest/kotlin/com/nuvio/android/PlaybackSmoothnessTest.kt
       - composeApp/src/androidMain/kotlin/com/nuvio/app/features/player/**
       - composeApp/src/commonMain/kotlin/com/nuvio/app/features/player/**
+  push:
+    branches: [custom-subtitles]
+    paths:
+      - .github/workflows/playback-compare.yml
+      - .github/plus/playback-compare-build14.patch
+      - .github/plus/gradle-retry.sh
+      - .github/plus/plugins-from-central.init.gradle
+      - androidApp/src/androidTest/kotlin/com/nuvio/android/PlaybackSmoothnessTest.kt
   workflow_dispatch:
 
 concurrency:
@@ -84,10 +92,45 @@ jobs:
           cp "$(find androidApp/build/outputs/apk/full/debug -name '*.apk' | head -n 1)" playback/head-app.apk
           cp "$(find androidApp/build/outputs/apk/androidTest/full/debug -name '*.apk' | head -n 1)" playback/head-test.apk
 
-      - name: Build 14 (release tag custom-14) with the head's playback test
+      - name: Identify the reusable Build 14 inputs
+        id: baseline
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "refs/tags/custom-14:refs/tags/custom-14"
+          base="$(git rev-parse 'custom-14^{commit}')"
+          [[ "${base}" == 18276c6944915b5b0110fd94d243cc94619281b9 ]] || {
+            echo "::error::Build 14 no longer points to the reviewed baseline commit"
+            exit 1
+          }
+          fingerprint="$({
+            printf '%s\n' "${base}" "${RUNNER_OS}" "${RUNNER_ARCH}" "${ImageOS:?}" "${ImageVersion:?}"
+            java -version 2>&1
+            sha256sum .github/workflows/playback-compare.yml \
+              .github/plus/playback-compare-build14.patch .github/plus/gradle-retry.sh \
+              .github/plus/plugins-from-central.init.gradle \
+              androidApp/src/androidTest/kotlin/com/nuvio/android/PlaybackSmoothnessTest.kt
+          } | sha256sum | cut -d ' ' -f 1)"
+          echo "key=plus-playback-baseline-v1-${fingerprint}" >> "${GITHUB_OUTPUT}"
+
+      - name: Restore the exact Build 14 APK pair
+        id: restore-baseline
+        continue-on-error: true
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .playback-baseline
+          key: ${{ steps.baseline.outputs.key }}
+
+      - name: Build 14 (release tag custom-14) with the head's playback test
+        run: |
+          set -euo pipefail
+          if [[ -f .playback-baseline/SHA256SUMS && -s .playback-baseline/build14-app.apk && -s .playback-baseline/build14-test.apk ]]; then
+            if (cd .playback-baseline && sha256sum build14-app.apk build14-test.apk | cmp -s - SHA256SUMS); then
+              cp .playback-baseline/build14-{app,test}.apk playback/
+              echo "Using the verified cached Build 14 APK pair; playback measurements will run as usual."
+              exit 0
+            fi
+            echo "::warning::Cached Build 14 APKs do not match their checksums; building them from source."
+          fi
           echo "Build 14 source: $(git rev-parse 'custom-14^{commit}')"
           mkdir ../build14
           git archive custom-14 | tar -x -C ../build14
@@ -127,6 +170,22 @@ jobs:
             }
           cp "$(find androidApp/build/outputs/apk/full/debug -name '*.apk' | head -n 1)" "${GITHUB_WORKSPACE}/playback/build14-app.apk"
           cp "$(find androidApp/build/outputs/apk/androidTest/full/debug -name '*.apk' | head -n 1)" "${GITHUB_WORKSPACE}/playback/build14-test.apk"
+
+      - name: Stage the Build 14 cache
+        if: github.ref == 'refs/heads/custom-subtitles' && github.event_name != 'pull_request' && steps.restore-baseline.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p .playback-baseline
+          cp playback/build14-{app,test}.apk .playback-baseline/
+          (cd .playback-baseline && sha256sum build14-app.apk build14-test.apk > SHA256SUMS)
+
+      - name: Save the Build 14 APK pair from the stable branch
+        continue-on-error: true
+        if: github.ref == 'refs/heads/custom-subtitles' && github.event_name != 'pull_request' && steps.restore-baseline.outputs.cache-hit != 'true'
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: .playback-baseline
+          key: ${{ steps.baseline.outputs.key }}
 
       - name: Keep the APKs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

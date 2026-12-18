@@ -501,14 +501,15 @@ def current_jobs_pass(workflow, jobs):
     return False
 
 
-def unified_quality(repo, head, changed, get=github_get, wait_seconds=5400, retry_seconds=1800,
+def unified_quality(repo, head, changed, get=github_get, wait_seconds=5400, retry_seconds=300,
                     sleep=time.sleep, clock=time.monotonic):
     """One current-candidate verdict, using the existing test workflows, not duplicate builds.
     Missing, failed, cancelled, skipped required jobs never count as green.
     A failed or cancelled run is not final at once: a flaky job (an emulator that hangs, a plugin
     download outage) is usually re-run, and the re-run brings the same run back to in progress.
-    So a failure only fails the gate once it has stood for retry_seconds with nothing else pending,
-    or at the deadline. Only a run that then concludes success counts; nothing is relaxed.
+    A terminal failure may be retried within a short grace period. A successful run missing
+    required steps is a gate contract failure and is reported immediately. Only successful
+    evidence on the exact candidate counts.
     """
     if not SHA.fullmatch(head):
         return ["unified quality: invalid candidate SHA"]
@@ -537,17 +538,17 @@ def unified_quality(repo, head, changed, get=github_get, wait_seconds=5400, retr
                 continue
             jobs = get(f"actions/runs/{run['id']}/jobs?filter=latest&per_page=100")["jobs"]
             if not current_jobs_pass(workflow, jobs):
-                failures.append((workflow, f"{workflow}: run {run['id']} lacks required successful jobs/steps"))
-                continue
+                return [f"{workflow}: run {run['id']} lacks required successful jobs/steps"]
             completed[workflow] = run["id"]
             print(f"Unified quality: {workflow} PASS run {run['id']} on {head}")
         now = clock()
         failing = {workflow for workflow, _ in failures}
         failed_since = {w: failed_since.get(w, now) for w in failing}
         if failures:
-            settled = not pending and all(now - since >= retry_seconds for since in failed_since.values())
-            if settled or now >= deadline:
-                return [problem for _, problem in failures]
+            expired = [problem for workflow, problem in failures
+                       if now - failed_since[workflow] >= retry_seconds]
+            if expired or now >= deadline:
+                return expired or [problem for _, problem in failures]
             print("Unified quality: waiting for a re-run of " + ", ".join(sorted(failing)), flush=True)
         elif not pending:
             return []

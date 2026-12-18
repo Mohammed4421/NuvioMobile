@@ -17,7 +17,7 @@ WORKFLOWS = ROOT / ".github" / "workflows"
 PLUS = ["plus-build.yml", "plus-ci.yml", "plus-sync.yml", "plus-pipeline.yml", "custom-android-build.yml",
         "plus-release-key.yml", "requirements-gate.yml", "portkit.yml", "nuvio-device-tests.yml",
         "baseline-dependencies.yml", "static-analysis.yml", "performance-compare.yml",
-        "download-notification-test.yml", "download-compare.yml"]
+        "download-notification-test.yml", "download-compare.yml", "playback-compare.yml"]
 PINNED = re.compile(r"^[\w.-]+/[\w./-]+@[0-9a-f]{40}$")
 OWN_REUSABLE = re.compile(r"^(\./\.github/workflows/[\w-]+\.yml|Mohammed4421/NuvioMobile/\.github/workflows/[\w-]+\.yml@custom-subtitles)$")
 # Jobs allowed to write, and why.
@@ -495,6 +495,26 @@ class WorkflowPolicyTest(unittest.TestCase):
                 if str(step.get("uses", "")).startswith("gradle/actions/setup-gradle@"):
                     # true (never writes) is stricter still and is what non-publishing workflows use.
                     self.assertIn((step.get("with") or {}).get("cache-read-only"), (expected, True), f"{name}/{job_id}")
+
+    def test_playback_baseline_cache_does_not_replace_measurements_or_the_head_build(self):
+        workflow = self.workflows["playback-compare.yml"]
+        build = {step.get("name"): step for step in steps(workflow["jobs"]["build"])}
+        restore = build["Restore the exact Build 14 APK pair"]
+        save = build["Save the Build 14 APK pair from the stable branch"]
+        self.assertNotIn("restore-keys", restore["with"])
+        self.assertEqual(restore["with"]["key"], save["with"]["key"])
+        self.assertIn("refs/heads/custom-subtitles", save["if"])
+        self.assertIn("github.event_name != 'pull_request'", save["if"])
+        self.assertTrue(restore["continue-on-error"])
+        self.assertTrue(save["continue-on-error"])
+        self.assertNotIn("if", build["Head"])
+        self.assertNotIn("if", build["Keep the APKs"])
+        measure = workflow["jobs"]["measure"]
+        self.assertEqual("build", measure["needs"])
+        self.assertEqual([34, 28], measure["strategy"]["matrix"]["api"])
+        measurement_steps = {step.get("name"): step for step in steps(measure)}
+        self.assertNotIn("if", measurement_steps["Play in alternating blocks"])
+        self.assertNotIn("if", measurement_steps["Compare"])
 
     def test_emulator_update_and_release_use_supported_software_graphics(self):
         # Deprecated swiftshader_indirect caused ColorBuffer failures and loss of ADB on CI.
