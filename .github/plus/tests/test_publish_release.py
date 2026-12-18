@@ -151,6 +151,22 @@ class PublishReleaseTest(unittest.TestCase):
         self.assertIn("already published", result.stdout)
         self.assertFalse((self.state / "created").exists())
 
+    def test_early_changelog_check_does_not_create_a_release(self):
+        (self.dir / "CHANGELOG.md").write_text(NEXT)
+        args = ["bash", str(PLUS / "publish-release.sh"), "--check-notes"]
+        result = subprocess.run(args, cwd=self.dir, env=self.env, capture_output=True, text=True)
+        self.assertEqual(0, result.returncode, result.stdout + result.stderr)
+        self.assertIn("Release changelog is ready", result.stdout)
+        self.assertFalse((self.state / "created").exists())
+
+        self.publish(NEXT)
+        self.released("custom-12", self.created_notes())
+        (self.state / "created").unlink()
+        result = subprocess.run(args, cwd=self.dir, env=self.env, capture_output=True, text=True)
+        self.assertEqual(1, result.returncode)
+        self.assertIn("is the one custom-12 was published with", result.stdout)
+        self.assertFalse((self.state / "created").exists())
+
     def test_a_beta_is_a_pre_release(self):
         result = self.publish(NEXT, channel="beta")
         self.assertEqual(0, result.returncode, result.stdout + result.stderr)

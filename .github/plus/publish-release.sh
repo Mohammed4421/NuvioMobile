@@ -6,19 +6,21 @@
 # same section the previous release was published with (its SHA-256 is kept in the notes).
 # After publishing, rename the section to "## Build <build> — …" and start a new "## Next build".
 set -euo pipefail
-build="$1"; sha="$2"; dir="$3"; note="${4:-}"
-[[ "${build}" =~ ^[0-9]+$ ]] || { echo "::error::Build number '${build}' is not a number"; exit 1; }
 channel="${PLUS_CHANNEL:-stable}"
-tag="custom-${build}"
-# The name the release is shown with (release-names.json), e.g. "15.5 (build 16)"; the tag stays custom-<build>.
-name="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2], ""))' \
-  "$(dirname "$0")/release-names.json" "${build}" 2>/dev/null || true)"
-shown="build ${build}"; heading_name="Build ${build}"
-if [[ -n "${name}" ]]; then shown="${name} (build ${build})"; heading_name="Build ${name} (build ${build})"; fi
-[[ "${channel}" == beta ]] && tag="custom-${build}-beta"
-if gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
-  echo "${tag} is already published."
-  exit 0
+if [[ "${1:-}" != --check-notes ]]; then
+  build="$1"; sha="$2"; dir="$3"; note="${4:-}"
+  [[ "${build}" =~ ^[0-9]+$ ]] || { echo "::error::Build number '${build}' is not a number"; exit 1; }
+  tag="custom-${build}"
+  # The name the release is shown with (release-names.json), e.g. "15.5 (build 16)"; the tag stays custom-<build>.
+  name="$(python3 -I -c 'import json,sys; print(json.load(open(sys.argv[1])).get(sys.argv[2], ""))' \
+    "$(dirname "$0")/release-names.json" "${build}" 2>/dev/null || true)"
+  shown="build ${build}"; heading_name="Build ${build}"
+  if [[ -n "${name}" ]]; then shown="${name} (build ${build})"; heading_name="Build ${name} (build ${build})"; fi
+  [[ "${channel}" == beta ]] && tag="custom-${build}-beta"
+  if gh release view "${tag}" --repo "${GITHUB_REPOSITORY}" > /dev/null 2>&1; then
+    echo "${tag} is already published."
+    exit 0
+  fi
 fi
 section="$(awk '/^## /{n++} n==1' CHANGELOG.md)"
 heading="$(head -n 1 <<< "${section}")"
@@ -35,6 +37,10 @@ if [[ -n "${previous}" ]]; then
     echo "::error::The '## Next build' section of CHANGELOG.md is the one ${previous} was published with. Rename it to '## Build …' and describe what changed since. Nothing is published."
     exit 1
   fi
+fi
+if [[ "${1:-}" == --check-notes ]]; then
+  echo "Release changelog is ready for ${channel}."
+  exit 0
 fi
 {
   echo "Unofficial build of Nuvio Mobile with subtitle and download improvements."
