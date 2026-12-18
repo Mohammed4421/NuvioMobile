@@ -398,7 +398,10 @@ LIVE_WORKFLOWS = {
     "P6-07": "plus-ci.yml",
     "P6-08": "plus-ci.yml",
     "P7-01": "portkit.yml",
+    "P7-04": "plus-ci.yml",  # the policy suite exercises the compatibility and licence contracts
+    "P7-05": "portkit.yml",  # Plan checks validates the support levels
     "P7-06": "portkit.yml",
+    "P7-07": "portkit.yml",  # both required transfer targets must be built and tested
     "P7-09": "portkit.yml",
 }
 CORE_WORKFLOWS = ("plus-ci.yml", "static-analysis.yml", "nuvio-device-tests.yml",

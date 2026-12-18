@@ -248,6 +248,11 @@ class Gate(unittest.TestCase):
         self.assertIsNone(gate.LiveEvidence(self.repo, get=fetch)("P7-01", ["app/"]))
         self.assertIsNone(gate.LiveEvidence(self.repo, get=fetch)("P6-05", ["app/"]))
 
+    def test_portkit_requirements_use_the_evidence_that_covers_each_contract(self):
+        self.assertEqual("plus-ci.yml", gate.LIVE_WORKFLOWS["P7-04"])
+        self.assertEqual("portkit.yml", gate.LIVE_WORKFLOWS["P7-05"])
+        self.assertEqual("portkit.yml", gate.LIVE_WORKFLOWS["P7-07"])
+
     def test_comparison_requires_both_real_emulator_runs(self):
         def job(name, steps):
             return {"name": name, "conclusion": "success",
