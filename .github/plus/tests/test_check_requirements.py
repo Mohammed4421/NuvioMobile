@@ -248,6 +248,11 @@ class Gate(unittest.TestCase):
         self.assertIsNone(gate.LiveEvidence(self.repo, get=fetch)("P7-01", ["app/"]))
         self.assertIsNone(gate.LiveEvidence(self.repo, get=fetch)("P6-05", ["app/"]))
 
+    def test_portkit_requirements_use_the_evidence_that_covers_each_contract(self):
+        self.assertEqual("plus-ci.yml", gate.LIVE_WORKFLOWS["P7-04"])
+        self.assertEqual("portkit.yml", gate.LIVE_WORKFLOWS["P7-05"])
+        self.assertEqual("portkit.yml", gate.LIVE_WORKFLOWS["P7-07"])
+
     def test_comparison_requires_both_real_emulator_runs(self):
         def job(name, steps):
             return {"name": name, "conclusion": "success",
@@ -314,6 +319,27 @@ class Gate(unittest.TestCase):
                                           retry_seconds=300, sleep=sleep, clock=clock)
         self.assertEqual(["plus-ci.yml: run 2 failure"], errors)
         self.assertLess(clock(), 400)
+
+    def test_unified_quality_does_not_wait_for_unrelated_pending_runs_after_failure(self):
+        fetch, sleep, clock, _ = self.unified_runs([("completed", "failure")])
+        with mock.patch.object(gate, "required_current_workflows",
+                               return_value=["plus-ci.yml", "playback-compare.yml"]):
+            errors = gate.unified_quality(ROOT, self.first, [], get=fetch, wait_seconds=5400,
+                                          sleep=sleep, clock=clock)
+        self.assertEqual(["plus-ci.yml: run 2 failure"], errors)
+        self.assertLess(clock(), 330)
+
+    def test_unified_quality_fails_a_completed_run_missing_required_steps_immediately(self):
+        fetch, sleep, clock, _ = self.unified_runs([("completed", "success")])
+
+        def fetch_with_jobs(path):
+            return {"jobs": []} if "/jobs?" in path else fetch(path)
+
+        with mock.patch.object(gate, "required_current_workflows", return_value=["plus-ci.yml"]):
+            errors = gate.unified_quality(ROOT, self.first, [], get=fetch_with_jobs,
+                                          sleep=sleep, clock=clock)
+        self.assertEqual(["plus-ci.yml: run 2 lacks required successful jobs/steps"], errors)
+        self.assertEqual(0, clock())
 
     def test_critical_signing_is_not_waived_by_unrelated_green_workflow(self):
         self.assertEqual("plus-ci.yml", gate.LIVE_WORKFLOWS["P6-08"])
