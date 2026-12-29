@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
+import com.nuvio.app.core.ui.remoteFocusRing
 import com.nuvio.app.core.ui.NuvioBackButton
 import com.nuvio.app.core.ui.NuvioToastHost
 import com.nuvio.app.core.ui.LocalVerticalBarPadding
@@ -160,6 +161,7 @@ fun ProfileSelectionScreen(
             Spacer(modifier = Modifier.height(if (isTabletLayout) 28.dp else 48.dp))
 
             val profiles = profileState.profiles
+            val initialIndex = profiles.indexOfFirst { it.profileIndex == activeProfileIndex }.coerceAtLeast(0)
             val items = profiles.size + if (isEditMode && profiles.size < MAX_PROFILES) 1 else 0
 
             if (isTabletLayout) {
@@ -178,6 +180,7 @@ fun ProfileSelectionScreen(
                                 val profile = profiles[currentIndex]
                                 ProfileAvatarCard(
                                     profile = profile,
+                                    initialFocus = currentIndex == initialIndex && interactionEnabled,
                                     isEditMode = isEditMode,
                                     animDelay = currentIndex * 80,
                                     enabled = interactionEnabled,
@@ -214,6 +217,7 @@ fun ProfileSelectionScreen(
                                         val profile = profiles[currentIndex]
                                         ProfileAvatarCard(
                                             profile = profile,
+                                            initialFocus = currentIndex == initialIndex && interactionEnabled,
                                             isEditMode = isEditMode,
                                             animDelay = currentIndex * 80,
                                             enabled = interactionEnabled,
@@ -245,6 +249,7 @@ fun ProfileSelectionScreen(
             Box(
                 modifier = Modifier
                     .graphicsLayer { alpha = manageAlpha.value }
+                    .remoteFocusRing(RoundedCornerShape(24.dp))
                     .clip(RoundedCornerShape(24.dp))
                     .background(
                         if (isEditMode) MaterialTheme.colorScheme.primary.copy(alpha = 0.15f)
@@ -306,6 +311,7 @@ fun ProfileSelectionScreen(
 @Composable
 private fun ProfileAvatarCard(
     profile: NuvioProfile,
+    initialFocus: Boolean,
     isEditMode: Boolean,
     animDelay: Int,
     enabled: Boolean,
@@ -347,6 +353,7 @@ private fun ProfileAvatarCard(
                 scaleY = animScale.value * pressScale
                 translationY = animOffset.value
             }
+            .remoteFocusRing(RoundedCornerShape(20.dp), initial = initialFocus)
             .clip(RoundedCornerShape(20.dp))
             .clickable(
                 enabled = enabled,
@@ -497,6 +504,7 @@ private fun AddProfileCard(
                 scaleY = animScale.value * pressScale
                 translationY = animOffset.value
             }
+            .remoteFocusRing(RoundedCornerShape(20.dp))
             .clip(RoundedCornerShape(20.dp))
             .clickable(
                 enabled = enabled,

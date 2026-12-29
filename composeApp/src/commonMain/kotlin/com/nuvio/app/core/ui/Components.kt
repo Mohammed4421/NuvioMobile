@@ -453,7 +453,11 @@ fun NuvioStatusModal(
     ) {
         DialogButtons {
             if (!isBusy && dismissText != null && onDismiss != null) {
-                DialogButton(text = dismissText, onClick = onDismiss)
+                DialogButton(
+                    text = dismissText,
+                    onClick = onDismiss,
+                    initialFocus = true,
+                )
             }
             DialogButton(
                 text = confirmText,

@@ -1,6 +1,18 @@
 package com.nuvio.app.core.ui
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.border
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -35,6 +47,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.window.DialogProperties
+
+/** Observe the existing clickable target. Selection and remote focus are independent. */
+@Composable
+internal fun Modifier.remoteFocusRing(shape: Shape, initial: Boolean = false): Modifier {
+    val focused = remember { mutableStateOf(false) }
+    val requester = remember { FocusRequester() }
+    val keyboard = LocalInputModeManager.current.inputMode == InputMode.Keyboard
+    if (initial && keyboard) {
+        LaunchedEffect(requester) { requester.requestFocus() }
+    }
+    val target = this.focusRequester(requester).onFocusChanged { focused.value = it.isFocused }
+    return if (focused.value && keyboard) {
+        target.border(5.dp, Color.Black, shape).border(3.dp, Color.White, shape)
+    } else target
+}
 
 enum class DialogButtonStyle {
     Primary,
@@ -130,6 +157,7 @@ fun DialogButton(
     style: DialogButtonStyle = DialogButtonStyle.Secondary,
     enabled: Boolean = true,
     loading: Boolean = false,
+    initialFocus: Boolean = false,
 ) {
     val tokens = MaterialTheme.nuvio
     val containerColor = when (style) {
@@ -140,7 +168,7 @@ fun DialogButton(
     val contentColor = if (style == DialogButtonStyle.Secondary) tokens.colors.textPrimary else tokens.colors.onAccent
     Button(
         onClick = onClick,
-        modifier = modifier.heightIn(min = NuvioTokens.Space.s48),
+        modifier = modifier.remoteFocusRing(tokens.shapes.button, initialFocus && enabled && !loading).heightIn(min = NuvioTokens.Space.s48),
         enabled = enabled && !loading,
         shape = tokens.shapes.button,
         colors = ButtonDefaults.buttonColors(
@@ -182,6 +210,7 @@ fun DialogOption(
     Row(
         modifier = modifier
             .fillMaxWidth()
+            .remoteFocusRing(tokens.shapes.compactCard)
             .clip(tokens.shapes.compactCard)
             .background(
                 if (selected) {
