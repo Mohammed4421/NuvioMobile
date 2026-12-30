@@ -49,7 +49,7 @@ jobs:
           esac
 
   checks:
-    needs: branch
+    needs: [branch, review-gate]
     permissions:
       contents: read
       statuses: write
@@ -108,6 +108,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 -I .github/plus/release-scope-check.py
+
+      - name: Check the release changelog before building
+        if: github.event_name == 'workflow_dispatch' && inputs.validation_only == false
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PLUS_CHANNEL: ${{ github.ref_name == 'plus-beta' && 'beta' || 'stable' }}
+        run: bash .github/plus/publish-release.sh --check-notes
 
   release-identity:
     name: Release signing identity
